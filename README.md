@@ -1,54 +1,86 @@
-# React + TypeScript + Vite
+# Nexus Agency — портфолио-проект
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> ⚠️ **Это демонстрационный сайт для портфолио.** «Nexus Agency» — вымышленное
+> креативное агентство: домен, почта, телефон и проекты не настоящие и приведены
+> только для оформления.
 
-Currently, two official plugins are available:
+Многостраничный сайт креативного агентства на **React 19 + TypeScript + Vite**:
+тёмная тема по умолчанию, плавные анимации, адаптивная вёрстка и анимированный
+3D-фон на главной странице.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Возможности
 
-## Expanding the ESLint configuration
+- 🧭 **Анимированная шапка** — индикатор активной кнопки плавно «перетекает»
+  между пунктами меню (300ms), мобильное меню на маленьких экранах
+- 🌀 **3D-фон на главной** — анимированная сцена на `three.js` в hero-блоке
+- 📜 **Плавные появления** — блоки раскрываются через `IntersectionObserver`
+  при прокрутке
+- 🌗 **Смена темы** — переключатель светлой/тёмной темы в подвале
+  (тёмная — по умолчанию)
+- ♿ **Доступность** — `aria`-атрибуты, фокус- trapping в модалках,
+  уважение к `prefers-reduced-motion` (все анимации отключаются)
+- 💬 **Модалка контактов** — клик по почте или телефону объясняет, что
+  контакты демонстрационные
+- 📝 **Форма обратной связи** — с валидацией согласия на обработку
+  персональных данных
+- ⚖️ **Юридические страницы** — политика конфиденциальности и согласие на
+  обработку ПД
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Страницы
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+| Маршрут      | Содержание                                        |
+| ------------ | ------------------------------------------------- |
+| `/`          | Главная: hero с 3D-фоном, услуги, проекты, отзывы |
+| `/about`     | О нас                                             |
+| `/services`  | Услуги                                            |
+| `/work`      | Работы                                            |
+| `/contact`   | Контакты и форма обратной связи                   |
+| `/privacy`   | Политика конфиденциальности                       |
+| `/consent`   | Обработка персональных данных                     |
+| `*`          | 404 — страница не найдена                         |
+
+## Технологический стек
+
+- **React 19** + **TypeScript** — UI и типизация
+- **Vite 6** — сборка и dev-сервер
+- **react-router-dom 7** — маршрутизация
+- **zustand 5** — состояние (тема, меню, модалка контактов)
+- **Tailwind CSS 4** — стилизация (тёмная тема, кастомные токены темы)
+- **three.js** — 3D-фон hero-блока
+- **Font Awesome** — иконки
+
+## Запуск
+
+Требования: [bun](https://bun.sh) (или npm/pnpm/yarn).
+
+```bash
+# установка зависимостей
+bun install
+
+# dev-сервер на http://localhost:5173
+bun run dev
+
+# прод-сборка в dist/
+bun run build
+
+# предпросмотр сборки
+bun run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Структура проекта
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```text
+src/
+├── components/   # шапка, подвал, карточки, модалки, иконки
+├── data/         # контент: услуги, проекты, отзывы
+├── hooks/        # вспомогательные хуки (reveal, перехват ссылок)
+├── pages/        # страницы сайта
+├── store/        # zustand-сторы (тема, меню, модалка)
+├── App.tsx       # маршрутизация и layout
+└── index.css     # токены темы и глобальные стили
 ```
+
+## Лицензия
+
+Проект создан в демонстрационных целях. Все тексты, «клиенты» и кейсы —
+вымышленные.
