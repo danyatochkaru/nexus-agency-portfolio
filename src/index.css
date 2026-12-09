@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* Токены темы, привязанные к CSS-переменным — переключаются классом .dark */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-modal-in: modal-in 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-overlay-in: overlay-in 200ms ease-out;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --elevated: #ffffff;
+  --border: #e4e4e7;
+  --text: #18181b;
+  --muted: #71717a;
+  --accent: #a21caf;
+  --accent-2: #7c3aed;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #121214;
+  --elevated: #1a1a1e;
+  --border: #27272a;
+  --text: #fafafa;
+  --muted: #a1a1aa;
+  --accent: #d946ef;
+  --accent-2: #8b5cf6;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* Появление модального окна (ContactModal) */
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.95) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(90deg, #d946ef, #8b5cf6, #22d3ee);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility container-page {
+  margin-inline: auto;
+  max-inline-size: 72rem;
+  padding-inline: 1.25rem;
+}
+
+/* Затемнение под текстом hero: радиальная «подложка» цвета страницы +
+   плавный переход к фону секции внизу. Адаптируется к обеим темам. */
+@utility hero-scrim {
+  background-image:
+    radial-gradient(
+      ellipse 88% 86% at 50% 42%,
+      var(--bg) 0%,
+      color-mix(in oklab, var(--bg) 92%, transparent) 42%,
+      color-mix(in oklab, var(--bg) 45%, transparent) 68%,
+      transparent 82%
+    ),
+    linear-gradient(to bottom, transparent 55%, var(--bg) 100%);
+}
+
+/* Появление элементов при прокрутке (используется компонентом Reveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+body {
+  @apply bg-bg text-text font-sans antialiased;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
