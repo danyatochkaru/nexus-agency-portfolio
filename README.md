@@ -8,6 +8,19 @@
 тёмная тема по умолчанию, плавные анимации, адаптивная вёрстка и анимированный
 3D-фон на главной странице.
 
+## Продакшн
+
+|                              |                                                     |
+| ---------------------------- | --------------------------------------------------- |
+| **Домен**                    | https://nexus-agency.danyatochka.ru                 |
+| **Хостинг**                  | [Vercel](https://vercel.com) (продакшн-деплой)      |
+| **Репозиторий**              | https://github.com/danyatochkaru/nexus-agency-portfolio |
+| **Canonical / OG URL**       | `https://nexus-agency.danyatochka.ru` (в `index.html`) |
+
+Деплой на Vercel: `vercel --prod` из корня проекта (конфиг — `vercel.json`,
+SPA-роутинг на `/index.html`). Кастомный домен `nexus-agency.danyatochka.ru`
+привязан к проекту на Vercel.
+
 ## Возможности
 
 - 🧭 **Анимированная шапка** — индикатор активной кнопки плавно «перетекает»
