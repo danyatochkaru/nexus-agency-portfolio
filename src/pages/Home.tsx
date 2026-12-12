@@ -223,11 +223,18 @@ function Testimonials() {
                 {testimonial.quote}
               </blockquote>
               <figcaption className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
-                <div>
-                  <p className="text-sm font-semibold">{testimonial.name}</p>
-                  <p className="mt-0.5 text-xs text-muted">
-                    {testimonial.role} · {testimonial.company}
-                  </p>
+                <div className="flex min-w-0 items-center gap-3">
+                  <img
+                    src={testimonial.avatar}
+                    alt={testimonial.name}
+                    loading="lazy"
+                    className="h-11 w-11 shrink-0 rounded-full object-cover"
+                  />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold">{testimonial.name}</p>
+                    <p className="mt-0.5 truncate text-xs text-muted">{testimonial.role}</p>
+                    <p className="truncate text-xs font-medium text-muted">{testimonial.company}</p>
+                  </div>
                 </div>
                 <span className="shrink-0 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
                   {services.find((s) => s.id === testimonial.service)?.title}

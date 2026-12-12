@@ -8,6 +8,7 @@ export type Testimonial = {
   company: string
   /** Услуга, о которой идёт речь в отзыве */
   service: ServiceId
+  avatar: string
 }
 
 export const testimonials: Testimonial[] = [
@@ -19,6 +20,8 @@ export const testimonials: Testimonial[] = [
     role: 'Директор по маркетингу',
     company: 'Меридиан',
     service: 'brand',
+    avatar:
+      'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
   },
   {
     id: 'vetrov',
@@ -28,6 +31,8 @@ export const testimonials: Testimonial[] = [
     role: 'CEO',
     company: 'Полярис',
     service: 'design',
+    avatar:
+      'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
   },
   {
     id: 'kim',
@@ -37,6 +42,8 @@ export const testimonials: Testimonial[] = [
     role: 'Менеджер продукта',
     company: 'Ясень',
     service: 'design',
+    avatar:
+      'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
   },
   {
     id: 'gavrilov',
@@ -46,6 +53,8 @@ export const testimonials: Testimonial[] = [
     role: 'Директор по развитию',
     company: 'Технопарк',
     service: 'code',
+    avatar:
+      'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
   },
   {
     id: 'melnik',
@@ -55,6 +64,8 @@ export const testimonials: Testimonial[] = [
     role: 'Бренд-менеджер',
     company: 'Аврора',
     service: 'strategy',
+    avatar:
+      'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
   },
   {
     id: 'severov',
@@ -64,5 +75,7 @@ export const testimonials: Testimonial[] = [
     role: 'Сооснователь',
     company: 'Волна',
     service: 'code',
+    avatar:
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
   },
 ]

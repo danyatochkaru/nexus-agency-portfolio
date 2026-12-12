@@ -19,11 +19,21 @@ export default function ProjectCard({
       <div
         className={`relative flex aspect-[4/3] items-end overflow-hidden bg-gradient-to-br ${project.gradient} p-5`}
       >
-        <span className="absolute right-5 top-4 font-display text-5xl font-bold text-white/25">
+        <img
+          src={project.image}
+          alt={project.imageAlt}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-zinc-950/70 to-transparent"
+        />
+        <span className="absolute right-5 top-4 z-10 font-display text-5xl font-bold text-white/25">
           {number}
         </span>
         <span className="absolute -bottom-16 -left-16 h-44 w-44 rounded-full bg-white/15 blur-2xl transition group-hover:scale-125" />
-        <span className="rounded-full bg-zinc-950/40 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+        <span className="relative z-10 rounded-full bg-zinc-950/40 px-3 py-1 text-xs font-medium text-white backdrop-blur">
           {project.category}
         </span>
       </div>

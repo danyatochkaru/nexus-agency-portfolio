@@ -23,12 +23,48 @@ const values = [
 ]
 
 const team = [
-  { name: 'Аня Ветрова', role: 'Арт-директор', gradient: 'from-fuchsia-500 to-violet-600' },
-  { name: 'Марк Гольцев', role: 'Head of Design', gradient: 'from-cyan-500 to-blue-600' },
-  { name: 'Лена Осипова', role: 'Бренд-стратег', gradient: 'from-amber-500 to-orange-600' },
-  { name: 'Тимур Расулов', role: 'Lead Developer', gradient: 'from-emerald-500 to-teal-600' },
-  { name: 'Даша Ким', role: 'Motion-дизайнер', gradient: 'from-rose-500 to-pink-600' },
-  { name: 'Игорь Северов', role: 'Аккаунт-менеджер', gradient: 'from-indigo-500 to-purple-600' },
+  {
+    name: 'Аня Ветрова',
+    role: 'Арт-директор',
+    gradient: 'from-fuchsia-500 to-violet-600',
+    photo:
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
+  },
+  {
+    name: 'Марк Гольцев',
+    role: 'Head of Design',
+    gradient: 'from-cyan-500 to-blue-600',
+    photo:
+      'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
+  },
+  {
+    name: 'Лена Осипова',
+    role: 'Бренд-стратег',
+    gradient: 'from-amber-500 to-orange-600',
+    photo:
+      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
+  },
+  {
+    name: 'Тимур Расулов',
+    role: 'Lead Developer',
+    gradient: 'from-emerald-500 to-teal-600',
+    photo:
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
+  },
+  {
+    name: 'Даша Ким',
+    role: 'Motion-дизайнер',
+    gradient: 'from-rose-500 to-pink-600',
+    photo:
+      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
+  },
+  {
+    name: 'Игорь Северов',
+    role: 'Аккаунт-менеджер',
+    gradient: 'from-indigo-500 to-purple-600',
+    photo:
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
+  },
 ]
 
 const numbers = [
@@ -74,6 +110,15 @@ export default function About() {
             </div>
           </Reveal>
         </div>
+
+        <Reveal delay={200}>
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+            alt="Офис команды Nexus: рабочее пространство с рабочими местами и зонами для встреч"
+            loading="lazy"
+            className="mt-12 w-full rounded-3xl border border-border object-cover aspect-[21/9]"
+          />
+        </Reveal>
       </section>
 
       <section className="border-y border-border bg-surface">
@@ -116,12 +161,14 @@ export default function About() {
             <Reveal key={member.name} delay={i * 80} className="h-full">
               <div className="flex h-full items-center gap-4 rounded-2xl border border-border bg-surface p-5">
                 <span
-                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${member.gradient} font-display text-lg font-bold text-white`}
+                  className={`relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br ${member.gradient} font-display text-lg font-bold text-white`}
                 >
-                  {member.name
-                    .split(' ')
-                    .map((w) => w[0])
-                    .join('')}
+                  <img
+                    src={member.photo}
+                    alt={member.name}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full rounded-full object-cover"
+                  />
                 </span>
                 <div>
                   <h3 className="font-display font-semibold">{member.name}</h3>
