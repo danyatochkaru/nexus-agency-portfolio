@@ -27,43 +27,37 @@ const team = [
     name: 'Аня Ветрова',
     role: 'Арт-директор',
     gradient: 'from-fuchsia-500 to-violet-600',
-    photo:
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
+    photo: '/images/team/anya-vetrova.jpg',
   },
   {
     name: 'Марк Гольцев',
     role: 'Head of Design',
     gradient: 'from-cyan-500 to-blue-600',
-    photo:
-      'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
+    photo: '/images/team/mark-goltsev.jpg',
   },
   {
     name: 'Лена Осипова',
     role: 'Бренд-стратег',
     gradient: 'from-amber-500 to-orange-600',
-    photo:
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
+    photo: '/images/team/lena-osipova.jpg',
   },
   {
     name: 'Тимур Расулов',
     role: 'Lead Developer',
     gradient: 'from-emerald-500 to-teal-600',
-    photo:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
+    photo: '/images/team/timur-rasulov.jpg',
   },
   {
     name: 'Даша Ким',
     role: 'Motion-дизайнер',
     gradient: 'from-rose-500 to-pink-600',
-    photo:
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
+    photo: '/images/team/dasha-kim.jpg',
   },
   {
     name: 'Игорь Северов',
     role: 'Аккаунт-менеджер',
     gradient: 'from-indigo-500 to-purple-600',
-    photo:
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&crop=faces&w=160&h=160&q=80',
+    photo: '/images/team/igor-severov.jpg',
   },
 ]
 
@@ -113,7 +107,7 @@ export default function About() {
 
         <Reveal delay={200}>
           <img
-            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+            src="/images/office.jpg"
             alt="Офис команды Nexus: рабочее пространство с рабочими местами и зонами для встреч"
             loading="lazy"
             className="mt-12 w-full rounded-3xl border border-border object-cover aspect-[21/9]"
